@@ -1,0 +1,4 @@
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/tabletop-concierge-repo/tabletop-concierge:latest"
+use_vertex_ai   = true

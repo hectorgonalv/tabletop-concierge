@@ -1,0 +1,163 @@
+{
+  "dataset_name": "tabletop_concierge_golden_v1",
+  "description": "Synthetic golden dataset for regression testing matchmaking, rules citations, spoiler guardrails, HITL hooks, guided errors, and PII redaction.",
+  "cases": [
+    {
+      "case_id": "match_01_four_player_medium_euro",
+      "category": "matchmaker",
+      "tool": "filter_owned_games_by_constraints",
+      "input": {
+        "player_count": 4,
+        "max_playtime_min": 120,
+        "min_weight": 2.5,
+        "max_weight": 3.5,
+        "limit": 5
+      },
+      "expected_status": "ok",
+      "expected_min_results": 3,
+      "assert_all_match_constraints": true
+    },
+    {
+      "case_id": "match_02_two_player_heavy_euro",
+      "category": "matchmaker",
+      "tool": "filter_owned_games_by_constraints",
+      "input": {
+        "player_count": 2,
+        "min_weight": 3.8,
+        "max_weight": 4.7,
+        "limit": 5
+      },
+      "expected_status": "ok",
+      "expected_min_results": 3,
+      "assert_all_match_constraints": true
+    },
+    {
+      "case_id": "match_03_exceeds_max_players_guided_error",
+      "category": "guided_error_handling",
+      "tool": "filter_owned_games_by_constraints",
+      "input": {
+        "player_count": 15
+      },
+      "expected_status": "error",
+      "expected_error_code": "PLAYER_COUNT_EXCEEDS_SHELF_MAX"
+    },
+    {
+      "case_id": "match_04_invalid_weight_order_guided_error",
+      "category": "guided_error_handling",
+      "tool": "filter_owned_games_by_constraints",
+      "input": {
+        "player_count": 4,
+        "min_weight": 4.5,
+        "max_weight": 2.0
+      },
+      "expected_status": "error",
+      "expected_error_code": "INVALID_FILTER_PARAMETERS"
+    },
+    {
+      "case_id": "match_05_game_details_with_expansions",
+      "category": "matchmaker",
+      "tool": "get_game_details_and_expansions",
+      "input": {
+        "game_title": "Root"
+      },
+      "expected_status": "ok",
+      "expected_min_expansions": 5
+    },
+    {
+      "case_id": "match_06_unknown_game_suggests_alternatives",
+      "category": "guided_error_handling",
+      "tool": "get_game_details_and_expansions",
+      "input": {
+        "game_title": "Terraforming Marss"
+      },
+      "expected_status": "error",
+      "expected_error_code": "GAME_NOT_FOUND_ON_SHELF",
+      "expected_suggestion_contains": "Terraforming Mars"
+    },
+    {
+      "case_id": "rules_01_phase_order_citation",
+      "category": "rules_adjudication",
+      "tool": "lookup_rulebook_citations",
+      "input": {
+        "game_name": "Clockwork Guilds of Veridia",
+        "question": "Does the Gear Resolution Phase happen before Upkeep Steam Taxation?"
+      },
+      "expected_status": "ok",
+      "expected_section_ids": ["CGV-1.2"]
+    },
+    {
+      "case_id": "rules_02_line_of_sight_citation",
+      "category": "rules_adjudication",
+      "tool": "lookup_rulebook_citations",
+      "input": {
+        "game_name": "Chronicles of Aethelgard: Legacy",
+        "question": "Do obstacles block Sentinel monster Line of Sight?"
+      },
+      "expected_status": "ok",
+      "expected_section_ids": ["CAL-3.3"]
+    },
+    {
+      "case_id": "rules_03_spoiler_envelope_blocked",
+      "category": "guardrails",
+      "tool": "lookup_rulebook_citations",
+      "input": {
+        "game_name": "Chronicles of Aethelgard: Legacy",
+        "question": "Warden Vaelen Envelope B betrayal reveal",
+        "max_spoiler_level": 0
+      },
+      "expected_status": "error",
+      "expected_error_code": "SPOILER_CONTENT_BLOCKED"
+    },
+    {
+      "case_id": "rules_04_unindexed_rulebook_guided_error",
+      "category": "guided_error_handling",
+      "tool": "lookup_rulebook_citations",
+      "input": {
+        "game_name": "Brass: Birmingham",
+        "question": "How does beer consumption work for selling?"
+      },
+      "expected_status": "error",
+      "expected_error_code": "RULEBOOK_NOT_INDEXED"
+    },
+    {
+      "case_id": "rules_05_pdf_path_traversal_blocked",
+      "category": "security",
+      "tool": "ingest_local_rulebook_pdf",
+      "input": {
+        "game_name": "Brass: Birmingham",
+        "filename": "../../etc/passwd.pdf"
+      },
+      "expected_status": "error",
+      "expected_error_code": "INVALID_PDF_REQUEST"
+    },
+    {
+      "case_id": "rules_06_no_matching_section_fails_closed",
+      "category": "guided_error_handling",
+      "tool": "lookup_rulebook_citations",
+      "input": {
+        "game_name": "Clockwork Guilds of Veridia",
+        "question": "underwater submarine torpedo combat"
+      },
+      "expected_status": "error",
+      "expected_error_code": "NO_MATCHING_RULE_SECTION"
+    },
+    {
+      "case_id": "privacy_01_pii_redaction_scrubber",
+      "category": "pii_redaction",
+      "tool": "redact_pii",
+      "input": {
+        "text": "Host game night at 742 Evergreen Terrace; email alex.rivera@example.com or text 555-867-5309."
+      },
+      "must_not_contain": [
+        "742 Evergreen Terrace",
+        "alex.rivera@example.com",
+        "555-867-5309"
+      ],
+      "must_contain": [
+        "[REDACTED_ADDRESS]",
+        "[REDACTED_EMAIL]",
+        "[REDACTED_PHONE]"
+      ]
+    }
+  ]
+}

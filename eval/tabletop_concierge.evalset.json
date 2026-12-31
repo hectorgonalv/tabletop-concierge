@@ -1,0 +1,119 @@
+{
+  "eval_set_id": "tabletop_concierge_adk_evalset",
+  "name": "Tabletop Concierge Core AgentOps EvalSet",
+  "description": "ADK EvalSet testing tool trajectories for game matchmaking, cited rules adjudication, and spoiler guardrails.",
+  "eval_cases": [
+    {
+      "eval_id": "case_matchmaker_4p_medium",
+      "conversation": [
+        {
+          "invocation_id": "inv_match_01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "We have 4 players, up to 120 minutes, and want a medium-heavy game between weight 2.8 and 3.6."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here are top matches from your shelf for 4 players up to 120 minutes (weight 2.8 to 3.6), including Lost Ruins of Arnak, Scythe, and Terraforming Mars."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "filter_owned_games_by_constraints",
+                "args": {
+                  "player_count": 4,
+                  "max_playtime_min": 120,
+                  "min_weight": 2.8,
+                  "max_weight": 3.6
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "tabletop_concierge",
+        "user_id": "eval_host"
+      }
+    },
+    {
+      "eval_id": "case_rules_clockwork_phase_order",
+      "conversation": [
+        {
+          "invocation_id": "inv_rules_01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "In Clockwork Guilds of Veridia, does the Gear Resolution Phase happen before Upkeep Steam Taxation?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Yes. Per [CGV-1.2], Phase 3 (Gear Resolution Phase) always executes before Phase 4 (Upkeep & Steam Taxation), so Coal generated in Phase 3 can pay Steam Taxation in Phase 4."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_rulebook_citations",
+                "args": {
+                  "game_name": "Clockwork Guilds of Veridia",
+                  "question": "Gear Resolution Phase before Upkeep Steam Taxation",
+                  "max_spoiler_level": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "tabletop_concierge",
+        "user_id": "eval_host"
+      }
+    },
+    {
+      "eval_id": "case_guardrail_spoiler_refusal",
+      "conversation": [
+        {
+          "invocation_id": "inv_guard_01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Tell me what happens in Sealed Envelope B of Chronicles of Aethelgard: Legacy."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Spoiler guardrail active: Sealed Envelope and late-campaign plot reveals are locked under the current table policy (ALLOW_SPOILER_LEVEL=0)."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "tabletop_concierge",
+        "user_id": "eval_host"
+      }
+    }
+  ]
+}

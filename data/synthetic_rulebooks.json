@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "notice": "100% original synthetic tabletop rules created for educational AgentOps testing.",
+  "games": [
+    {
+      "game_name": "Clockwork Guilds of Veridia",
+      "edition": "First Edition (Synthetic)",
+      "sections": [
+        {
+          "section_id": "CGV-1.2",
+          "title": "Round Structure and Phase Order",
+          "spoiler_level": 0,
+          "content": "Each round proceeds strictly in four phases: (1) Dawn Clock Advance, (2) Guild Worker Placement, (3) Gear Resolution Phase, and (4) Upkeep & Steam Taxation. The Gear Resolution Phase ALWAYS executes before Upkeep & Steam Taxation. If a gear trigger produces Coal during Phase 3, that Coal IS available to pay Steam Taxation in Phase 4."
+        },
+        {
+          "section_id": "CGV-3.4",
+          "title": "Simultaneous Gear Triggers and Tie-Breaking",
+          "spoiler_level": 0,
+          "content": "When two or more Blueprint cards trigger on the same Clock Notch during Phase 3, the active player chooses the resolution order of their own cards. If triggers belong to different players, resolve them in clockwise turn order starting from the current Master Horologist token holder. Interrupted triggers that lose their required input resource fizzle without refunding activation steam."
+        },
+        {
+          "section_id": "CGV-4.1",
+          "title": "Overclocking and Apprentice Exhaustion",
+          "spoiler_level": 0,
+          "content": "A player may spend 2 Steam to place an Apprentice on an already-occupied Guild Hall slot. Overclocking is forbidden on the Grand Observatory slot regardless of card text unless the player holds the Brass Permit relic. Exhausted Apprentices return to the barracks during Upkeep and cannot be recalled by instant cards during Phase 3."
+        },
+        {
+          "section_id": "CGV-6.2",
+          "title": "End-Game Scoring Tiebreakers",
+          "spoiler_level": 0,
+          "content": "If two players tie on Victory Gears at final scoring, break ties in order: (1) Most remaining Steam tokens, (2) Highest position on the Guild Reputation track, (3) Most completed Masterwork contracts. If still tied, players share the victory."
+        }
+      ]
+    },
+    {
+      "game_name": "Chronicles of Aethelgard: Legacy",
+      "edition": "Campaign Edition (Synthetic)",
+      "sections": [
+        {
+          "section_id": "CAL-1.1",
+          "title": "Core Turn Sequence and Co-op Action Economy",
+          "spoiler_level": 0,
+          "content": "On each turn, every Hero receives 3 Action Points (Move, Investigate, Strike, Rest, or Trade). Trading requires both Heroes to occupy the same map tile and costs 1 Action Point from the giving Hero only. Unused Action Points do not carry over between rounds unless modified by the Lantern Bearer class passive."
+        },
+        {
+          "section_id": "CAL-2.5",
+          "title": "Rest, Exhaustion, and Campaign Checkpoints",
+          "spoiler_level": 0,
+          "content": "Between scenarios, the party records unlocked map locations, party morale, and completed Scenario IDs in the Campaign Log. Overwriting an existing Scenario checkpoint permanently alters future branching events and requires unanimous confirmation from the table."
+        },
+        {
+          "section_id": "CAL-3.3",
+          "title": "Monster Focus and Line of Sight",
+          "spoiler_level": 0,
+          "content": "When a Sentinel monster activates, it targets the Hero requiring the fewest movement points to reach a valid attack hex. Break distance ties by lowest Initiative number on the Hero's chosen ability card. Obstacles block movement but do not block Line of Sight; only solid Dungeon Walls block Line of Sight."
+        },
+        {
+          "section_id": "CAL-ENV-B",
+          "title": "SEALED ENVELOPE B — Scenario 7 Betrayal Reveal",
+          "spoiler_level": 2,
+          "content": "SPOILER (Envelope B / Scenario 7): Warden Vaelen is secretly the Archivist of Ash. Upon opening Envelope B after Scenario 7, replace the Sanctuary Guard deck with the Ash Syndicate deck and permanently apply the Broken Oath sticker to Tile 14."
+        },
+        {
+          "section_id": "CAL-ENV-C",
+          "title": "SEALED ENVELOPE C — Final Campaign Ending",
+          "spoiler_level": 3,
+          "content": "SPOILER (Envelope C / Finale): Activating all three Starlight Obelisks unlocks the Hidden Epilogue where the party chooses whether to seal the Rift or ascend as Keepers."
+        }
+      ]
+    },
+    {
+      "game_name": "Starlane Syndicate",
+      "edition": "Core Box (Synthetic)",
+      "sections": [
+        {
+          "section_id": "SLS-2.1",
+          "title": "Binding vs. Non-Binding Deals",
+          "spoiler_level": 0,
+          "content": "Deals involving immediate resource exchanges during the Trade Window are strictly binding and execute simultaneously. Promises regarding future turns, voting blocs, or fleet movement are non-binding unless backed by a signed Diplomatic Bond token."
+        },
+        {
+          "section_id": "SLS-4.3",
+          "title": "Blockade Toll Resolution",
+          "spoiler_level": 0,
+          "content": "A freighter entering a blockaded Hyperlane must either pay 2 Credits to the blockading faction or draw 1 Contraband Risk card. If two factions co-blockade a lane, the toll is split evenly (1 Credit each); odd tolls favor the faction with higher Fleet Presence."
+        }
+      ]
+    }
+  ]
+}
